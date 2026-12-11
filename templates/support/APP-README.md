@@ -29,7 +29,7 @@ that the app window appears.
 
 ## Notes
 
-- Windows 11 + .NET 10 SDK required (`global.json` pins the band).
+- Windows 11 + .NET 11 SDK required (`global.json` pins the band).
 - User data lives under `%LocalAppData%/Wpf11AppTemplate` (logs, database,
   backups) and `%AppData%/Wpf11AppTemplate` (settings).
 - No telemetry, no network calls unless you configure them (see FEATURES.md).

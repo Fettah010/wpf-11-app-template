@@ -12,7 +12,7 @@ by `IThemeService` before the window exists, live-switchable from Settings.
   backdrop is forced to `None` (upstream behavior, kept).
 - Runtime changes go through `ApplicationThemeManager.Apply` (DWM-only
   path). Never re-set `FluentWindow.WindowBackdropType` post-init
-  (crashes on .NET 10 — ADR-0006).
+  (crashed on .NET 10; ADR-0006).
 
 ## Accent
 

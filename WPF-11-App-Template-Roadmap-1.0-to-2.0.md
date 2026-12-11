@@ -1,11 +1,17 @@
 # WPF 11 App Template — Roadmap from 1.0.0 to 2.0.0
 
-> **Document type:** Product roadmap and version-level execution specification for coding agents  
-> **Repository:** [Fettah010/wpf-11-app-template](https://github.com/Fettah010/wpf-11-app-template)  
-> **Current baseline:** `1.0.0` stable, released 14 October 2026  
-> **Research snapshot:** 14 October 2026  
-> **Target:** Windows 11 desktop applications, initially targeting .NET 10  
+> **Document type:** Product roadmap and version-level execution specification for coding agents
+>
+> **Repository:** [Fettah010/wpf-11-app-template](https://github.com/Fettah010/wpf-11-app-template)
+>
+> **Current baseline:** `1.9.1` stable, released 11 December 2026
+>
+> **Research snapshot:** 14 October 2026
+>
+> **Target:** Windows 11 desktop applications on .NET 11 / C# 15 (implementation migrated in `1.9.1`; see ADR-0021)
+>
 > **Related governing documents:** `WPF-AGENT-EXECUTION-PROTOCOL.md`, `docs/DEFERRED.md` (legacy `WPF-Template-Roadmap.md` removed in `1.1.0`; 0.x history in `CHANGELOG.md` + `docs/releases/`)
+>
 > **Scope note:** This roadmap was prepared outside the repository. It does not change repository files, branches, tags, or releases.
 
 ---

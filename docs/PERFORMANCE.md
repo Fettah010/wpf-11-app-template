@@ -6,6 +6,11 @@ median + max reported). Budgets are **provisional** until ratified ≤0.4.0
 per roadmap. Navigation/scroll/animation metrics: N/A (no such surface in
 0.1.0) — will be added with the milestones that ship them.
 
+> **Platform note (1.9.1):** every baseline below was measured with the
+> .NET 10 SDK (10.0.x). 1.9.1 migrated the implementation to .NET 11 without a
+> new measurement run, so these figures remain 1.x historical evidence and are
+> not a .NET 11 performance claim.
+
 ## Reference hardware (0.1.0)
 
 - CPU: AMD Ryzen 7 8700G w/ Radeon 780M Graphics
