@@ -6,7 +6,7 @@
     <TargetFramework>net11.0</TargetFramework>
     <PackageType>Template</PackageType>
     <PackageId>DevTemWPF.Templates</PackageId>
-    <Version>1.9.0</Version>
+    <Version>1.9.1</Version>
     <Authors>DevTemWpf Contributors</Authors>
     <Description>Windows 11-first WPF application template (Clean/Recommended/Full) + page/service generators.</Description>
     <PackageReadmeFile>README.md</PackageReadmeFile>

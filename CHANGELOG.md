@@ -1,5 +1,36 @@
 # Changelog
 
+## 1.9.1 - .NET 11 migration and cleanup
+
+- **.NET 11 / C# 15**: SDK pin `11.0.101`, TFM `net11.0-windows10.0.26100`, and
+  explicit `LangVersion 15`. The Windows 11 OS floor is unchanged (ADR-0021);
+  no project split, public API rename, or preset/module behavior change.
+- **Dependency train**: `Microsoft.Extensions.Hosting`/`Http` and
+  `Microsoft.Data.Sqlite` `11.0.1`, `Serilog` `4.4.2`,
+  `Serilog.Extensions.Hosting` `11.0.1`, `Serilog.Sinks.File` `8.0.0`,
+  `Microsoft.Identity.Client` `4.93.0`, `xunit.v3.mtp-v2` `4.0.4`, and
+  `LiveChartsCore.SkiaSharpView.WPF` `2.2.0`. WPF-UI `4.3.0`,
+  CommunityToolkit.Mvvm `8.4.2`, Velopack `1.2.161`, and FlaUI `5.0.0` are
+  unchanged. Vulnerability and deprecation audits are clean.
+- **ViewModel cleanup**: a `NavigationAwareViewModel` base supplies the
+  `INavigationAware` no-op hooks, so eight page view models drop duplicated
+  members. `DataGridViewModel`, `DataTreeViewModel`, and `WorkspaceViewModel`
+  share their previously duplicated collection-view, expand/collapse, history,
+  and move logic.
+- **Composition cleanup**: `CultureService.ApplyOverrideCulture` replaces the
+  duplicated culture-override assignment in `App.xaml.cs`; fully qualified
+  paths and the `IOptions` usage in the composition root were shortened.
+- **Docs**: shorter, restructured README, and .NET 11 references updated in the
+  generated-app README, roadmap baseline, dependency inventory, performance
+  note, and component standards.
+- **Verification**: Release build 0 warnings / 0 errors; unit 216/216;
+  integration 1/1; source and packed template matrix passed across presets,
+  shells, and custom module combinations. The FlaUI UI-automation tier was not
+  run in this headless environment.
+- **Release**: published on GitHub as `v1.9.1` with the
+  `DevTemWPF.Templates.1.9.1.nupkg` template package and its SHA-256 checksum
+  asset. NuGet was not published.
+
 ## 1.9.0 - 1.x stabilization and 2.0 migration baseline
 
 - **Settings integrity**: missing/corrupt settings still recover to defaults,
