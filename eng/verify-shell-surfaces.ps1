@@ -154,7 +154,7 @@ $json = @{
 New-Item -ItemType Directory -Path (Split-Path $settingsPath) -Force | Out-Null
 [IO.File]::WriteAllText($settingsPath, $json)
 
-$exe = Join-Path $root 'src\DevTemWpf.App\bin\Release\net10.0-windows10.0.26100\DevTemWpf.App.exe'
+$exe = Join-Path $root 'src\DevTemWpf.App\bin\Release\net11.0-windows10.0.26100\DevTemWpf.App.exe'
 if (-not (Test-Path $exe)) { throw "exe not found (build first or pass -Build): $exe" }
 
 $tag = "sh$Shell-t$Theme"

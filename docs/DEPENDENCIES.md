@@ -4,6 +4,23 @@ No package changes in rc.1 (packaging/tests/docs only). 0.9.0 inventory
 below stands; vuln scan re-run at gate. Nothing removable: every direct
 package has a live consumer (0.9.0 review).
 
+## 1.9.1 re-audit (2026-12-11, .NET 11 migration)
+
+- Environment: .NET SDK `11.0.101` / runtime `11.0.1`; Windows 11 Pro build
+  26300. TFM `net11.0-windows10.0.26100`; explicit `LangVersion 15`.
+- Package train: `Microsoft.Extensions.Hosting` and `Microsoft.Extensions.Http`
+  `11.0.1`, `Microsoft.Data.Sqlite` `11.0.1`, `Serilog` `4.4.2`,
+  `Serilog.Extensions.Hosting` `11.0.1`, `Serilog.Sinks.File` `8.0.0`,
+  `Microsoft.Identity.Client` `4.93.0`, `xunit.v3.mtp-v2` `4.0.4`,
+  `LiveChartsCore.SkiaSharpView.WPF` `2.2.0`.
+- Unchanged (no newer stable train asset): `WPF-UI`,
+  `WPF-UI.DependencyInjection`, `WPF-UI.Tray` `4.3.0`,
+  `CommunityToolkit.Mvvm` `8.4.2`, `Velopack` `1.2.161`,
+  `FlaUI.Core`/`FlaUI.UIA3` `5.0.0`, `Xunit.StaFact` `4.0.24`.
+- `dotnet list package --vulnerable --include-transitive`: **0 vulnerable**
+  across all five projects. `--deprecated --include-transitive`: **0
+  deprecated** across all five projects. No package was added or removed.
+
 ## 1.9.0 re-audit (2026-11-02, working tree; no dependency changes)
 
 - `dotnet list package --vulnerable --include-transitive`: **0 vulnerable**
@@ -69,39 +86,38 @@ Single version source: `Directory.Packages.props` (CPM + transitive pinning).
 
 | Package | Version | Purpose | Upstream | License | TFM fit | Maintenance |
 |---|---|---|---|---|---|---|
-| `WPF-UI` | 4.3.0 | Primary Fluent UI foundation (ADR-0001) | `github.com/lepoco/wpfui` | MIT (`LICENSE` on main) | Ships `net10.0-windows7.0`; consumer `net10.0-windows10.0.26100` builds 0 warnings | Latest stable 2026-05-04; older 4.x deprecated (critical bugs) |
-| `CommunityToolkit.Mvvm` | 8.4.2 | MVVM source generators (ADR-0002) | `github.com/CommunityToolkit/dotnet` | MIT | `net8.0`/`netstandard2.0` → net10 compatible | Stable 2026-03-25 |
-| `Microsoft.Extensions.Hosting` | 10.0.12 | Generic Host + DI/config/logging (ADR-0002) | `github.com/dotnet/dotnet` | MIT | `net10.0` compatible | Stable 2026-09-08; v11 is RC (rejected) |
-| `xunit.v3.mtp-v2` | 4.0.2 | Test framework, MTP runner (ADR-0004) | `github.com/xunit/xunit` | Apache-2.0 / MIT (xUnit family; see NOTICE) | `net8.0` → net10 compatible | Stable 2026-10-09 |
+| `WPF-UI` | 4.3.0 | Primary Fluent UI foundation (ADR-0001) | `github.com/lepoco/wpfui` | MIT (`LICENSE` on main) | Ships `net10.0-windows7.0`; consumer `net11.0-windows10.0.26100` builds 0 warnings | Latest stable 2026-05-04; older 4.x deprecated (critical bugs) |
+| `CommunityToolkit.Mvvm` | 8.4.2 | MVVM source generators (ADR-0002) | `github.com/CommunityToolkit/dotnet` | MIT | `net8.0`/`netstandard2.0` (compatible with net11.0) | Stable 2026-03-25 |
+| `Microsoft.Extensions.Hosting` | 11.0.1 | Generic Host + DI/config/logging (ADR-0002) | `github.com/dotnet/dotnet` | MIT | `net11.0` | Stable 2026-09-08 (v11 train) |
+| `xunit.v3.mtp-v2` | 4.0.4 | Test framework, MTP runner (ADR-0004) | `github.com/xunit/xunit` | Apache-2.0 / MIT (xUnit family; see NOTICE) | `net8.0` (compatible with net11.0) | Stable 2026-10-09 |
 | `WPF-UI.DependencyInjection` | 4.3.0 | DI page provider for NavigationView (ADR-0005; v4 has no `IPageService` impl) | `github.com/lepoco/wpfui` | MIT (same repo) | Ships `net10.0`; deps only DI.Abstractions + Abstractions | Stable 2026-05-04, same 4.3.0 line |
-| `Xunit.StaFact` | 4.0.24 | STA/Dispatcher test attributes, test-only (ADR-0004 update) | `github.com/AArnott/Xunit.StaFact` | MS-PL (test-only, never shipped) | `net8.0` → net10 compatible | Stable 2026-10-01; used by Avalonia/Roslyn/WPF repos |
-| `LiveChartsCore.SkiaSharpView.WPF` | 2.0.5 | Dashboard charting, app-only/isolated (ADR-0010) | `github.com/Live-Charts/LiveCharts2` | MIT | `net8.0-windows` → net10 compatible; SkiaSharp 3.119 natives (win-x64 covered) | Stable 2026-06-18; 2.0.0 stable since 3/2026; 5.5k stars |
-| `Serilog` | 4.4.0 | Structured logging core (ADR-0011) | `github.com/serilog/serilog` | Apache-2.0 | net10 compatible | Stable |
-| `Serilog.Extensions.Hosting` | 10.0.0 | Serilog ↔ Generic Host bridge | `github.com/serilog/serilog-extensions-hosting` | Apache-2.0 | Matches Hosting 10.x | Stable |
-| `Serilog.Sinks.File` | 7.0.0 | Rolling file sink (14-day retention) | `github.com/serilog/serilog-sinks-file` | Apache-2.0 | net10 compatible | Stable |
-| `Microsoft.Data.Sqlite` | 10.0.13 | Local database (favorites store) | `github.com/dotnet/efcore` | MIT (verified in nuspec) | net10; native SQLite win-x64 bundled | Stable 10.0.x band |
-| `Microsoft.Extensions.Http` | 10.0.12 | Typed `HttpClient` factory | `github.com/dotnet/runtime` | MIT | Matches Hosting 10.x | Same release train |
+| `Xunit.StaFact` | 4.0.24 | STA/Dispatcher test attributes, test-only (ADR-0004 update) | `github.com/AArnott/Xunit.StaFact` | MS-PL (test-only, never shipped) | `net8.0` (compatible with net11.0) | Stable 2026-10-01; used by Avalonia/Roslyn/WPF repos |
+| `LiveChartsCore.SkiaSharpView.WPF` | 2.2.0 | Dashboard charting, app-only/isolated (ADR-0010) | `github.com/Live-Charts/LiveCharts2` | MIT | `net8.0-windows` (compatible with net11.0-windows); SkiaSharp 3.119 natives (win-x64 covered) | Stable 2026-06-18; 2.2.0 latest |
+| `Serilog` | 4.4.2 | Structured logging core (ADR-0011) | `github.com/serilog/serilog` | Apache-2.0 | net11.0 compatible | Stable |
+| `Serilog.Extensions.Hosting` | 11.0.1 | Serilog -> Generic Host bridge | `github.com/serilog/serilog-extensions-hosting` | Apache-2.0 | Matches Hosting 11.x | Stable |
+| `Serilog.Sinks.File` | 8.0.0 | Rolling file sink (14-day retention) | `github.com/serilog/serilog-sinks-file` | Apache-2.0 | net11.0 compatible | Stable |
+| `Microsoft.Data.Sqlite` | 11.0.1 | Local database (favorites store) | `github.com/dotnet/efcore` | MIT (verified in nuspec) | net11.0; native SQLite win-x64 bundled | Stable 11.0.x band |
+| `Microsoft.Extensions.Http` | 11.0.1 | Typed `HttpClient` factory | `github.com/dotnet/runtime` | MIT | Matches Hosting 11.x | Same release train |
 | `Velopack` | 1.2.161 | Installer/update engine (explicit flow) | `github.com/velopack/velopack` | MIT | `net10.0` asset, zero net10 deps | Stable 2026-09-29; heavy WPF adoption |
 | `WPF-UI.Tray` | 4.3.0 | Tray icon + menu (same vendor) | `github.com/lepoco/wpfui` | MIT (same repo) | `net10.0-windows7.0` asset | Stable 2026-05-04, same 4.3.0 line |
-| `Microsoft.Identity.Client` | 4.91.0 | Opt-in MSAL (Entra ID) auth sample, Custom-only (ADR-0017/D-2) | `github.com/AzureAD/microsoft-authentication-library-for-dotnet` | MIT (verified in nuspec 2026-10-18) | `net8.0`/`netstandard2.0` → net10 compatible | Stable 2026-10-18 |
-| `FlaUI.Core` | 5.0.0 | UI automation driver, test-only (ADR-0013) | `github.com/FlaUI/FlaUI` | MIT (verified in nupkg LICENSE.txt) | `net8.0-windows` → net10 compatible | Stable; version parity with UIA3 |
+| `Microsoft.Identity.Client` | 4.93.0 | Opt-in MSAL (Entra ID) auth sample, Custom-only (ADR-0017/D-2) | `github.com/AzureAD/microsoft-authentication-library-for-dotnet` | MIT (verified in nuspec 2026-10-18) | `net8.0`/`netstandard2.0` (compatible with net11.0) | Stable 2026-10-18 |
+| `FlaUI.Core` | 5.0.0 | UI automation driver, test-only (ADR-0013) | `github.com/FlaUI/FlaUI` | MIT (verified in nupkg LICENSE.txt) | `net8.0-windows` (compatible with net11.0-windows) | Stable; version parity with UIA3 |
 | `FlaUI.UIA3` | 5.0.0 | UIA3 automation backend, test-only (ADR-0013) | `github.com/FlaUI/FlaUI` | MIT (same repo) | Inbox Windows UIA, no driver install | Stable |
 
 ## Notable transitive dependencies
 
-- `WPF-UI.Abstractions 4.3.0` (MIT, same repo) — sole WPF-UI runtime dep.
-- `Microsoft.Extensions.* 10.0.12` graph (~25 packages, MIT) — Hosting's
+- `WPF-UI.Abstractions 4.3.0` (MIT, same repo) - sole WPF-UI runtime dep.
+- `Microsoft.Extensions.* 11.0.1` graph (~25 packages, MIT) - Hosting's
   config/DI/logging/options closure. Accepted: no smaller stable host exists.
-- `Microsoft.Testing.Platform 2.5.1` + extensions (MIT) — MTP runner closure.
-- `xunit.v3.* 4.0.2` + `xunit.analyzers 2.2.0` — framework + analyzers
+- `Microsoft.Testing.Platform 2.5.1` + extensions (MIT) - MTP runner closure.
+- `xunit.v3.* 4.0.4` + `xunit.analyzers 2.2.0` - framework + analyzers
   (one analyzer warning found and fixed during 0.1.0: xUnit1051).
-- `Microsoft.ApplicationInsights 2.23.0` — pulled by MTP telemetry extension,
+- `Microsoft.ApplicationInsights 2.23.0` - pulled by MTP telemetry extension,
   **test projects only**, never shipped in the app. Revisit if it leaks into
   app output or raises telemetry concerns.
-- `SkiaSharp.* 3.119` (+ HarfBuzz, Views.WPF) — chart rendering + win-x64
+- `SkiaSharp.* 3.119` (+ HarfBuzz, Views.WPF) - chart rendering + win-x64
   natives, app-only via LiveCharts. Accepted: isolated module.
-- `System.Drawing.Common` (via Tray on older TFMs; inbox on net10-windows) —
-  no action.
+- `System.Drawing.Common` (via Tray on older TFMs; inbox on net11.0-windows) - no action.
 
 ## 0.9.0 removal review
 

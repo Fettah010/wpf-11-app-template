@@ -11,7 +11,7 @@
   GPU anti-aliasing across machines. The required-gate decision is deferred
   to 1.3.0 with this spike as evidence. Baselines are NEVER auto-updated:
   copy a reviewed capture into docs/images/baselines/ deliberately.
-  Zero new packages (System.Drawing is inbox on net10.0-windows).
+  Zero new packages (System.Drawing is inbox on net11.0-windows).
 .EXAMPLE
   powershell -ExecutionPolicy Bypass -File eng/compare-screenshots.ps1
 #>

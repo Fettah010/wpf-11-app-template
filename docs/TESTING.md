@@ -1,10 +1,10 @@
 # Testing
 
-Canonical verification commands for this repository (Windows 11 + .NET 10 SDK).
+Canonical verification commands for this repository (Windows 11 + .NET 11 SDK).
 
 `dotnet test` runs in **Microsoft Testing Platform (MTP) mode**, enabled via
 `global.json` (`test.runner = Microsoft.Testing.Platform`). This is required:
-VSTest-based runs are blocked for MTP projects on the .NET 10 SDK
+VSTest-based runs are blocked for MTP projects on the .NET 11 SDK
 (see `docs/decisions/ADR-0004-test-and-perf-methodology.md`).
 
 ## Full gate (same as CI-equivalent local check)

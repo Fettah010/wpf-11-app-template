@@ -300,7 +300,7 @@ public sealed class ShellFlowsTests : IDisposable
         {
             var exe = Path.Combine(
                 dir.FullName, "src", "DevTemWpf.App", "bin", config,
-                "net10.0-windows10.0.26100", "DevTemWpf.App.exe");
+                "net11.0-windows10.0.26100", "DevTemWpf.App.exe");
             if (File.Exists(exe))
             {
                 return exe;

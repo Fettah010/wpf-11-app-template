@@ -3,7 +3,7 @@
   <!-- Content mirrors template.json sources; verify the packed artifact with
        eng/test-templates.ps1 -PackagePath after every change. -->
   <PropertyGroup>
-    <TargetFramework>net10.0</TargetFramework>
+    <TargetFramework>net11.0</TargetFramework>
     <PackageType>Template</PackageType>
     <PackageId>DevTemWPF.Templates</PackageId>
     <Version>1.9.0</Version>
