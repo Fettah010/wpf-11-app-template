@@ -25,11 +25,10 @@ public partial class App : Application
             // threadpool, page construction) must inherit it — applying it
             // after StartAsync left page construction on en-US while VM
             // lookups already saw German (see 1.3.0 report). No host needed.
-            var earlySettings = new DevTemWpf.App.Services.SettingsService();
+            var earlySettings = new SettingsService();
             await earlySettings.LoadAsync().ConfigureAwait(true);
-            DevTemWpf.App.Services.CultureService.ApplyCulture(earlySettings.Current.Culture);
-            DevTemWpf.App.Resources.Strings.OverrideCulture =
-                DevTemWpf.App.Services.CultureService.CultureOrNull(earlySettings.Current.Culture);
+            CultureService.ApplyCulture(earlySettings.Current.Culture);
+            CultureService.ApplyOverrideCulture(earlySettings.Current.Culture);
 
             var builder = Host.CreateApplicationBuilder(e.Args);
             builder.ConfigureForApp();
@@ -48,17 +47,17 @@ public partial class App : Application
             //#if (IncludeCrash)
             // Local-first crash capture (ADR-0017/D-1): redacted per-user file,
             // no vendor/telemetry. No-op when Crash:Enabled is false.
-            _host.Services.GetRequiredService<DevTemWpf.App.Services.ICrashReporter>().Install();
+            _host.Services.GetRequiredService<ICrashReporter>().Install();
             //#endif
 
             //#if (IncludeAuth)
             // Silent, cache-only session restore (ADR-0017/D-2): no interaction
             // and no network unless Auth is configured.
-            await _host.Services.GetRequiredService<DevTemWpf.App.Services.IAuthService>()
+            await _host.Services.GetRequiredService<IAuthService>()
                 .TryRestoreAsync().ConfigureAwait(true);
             //#endif
 
-            var startupLog = _host.Services.GetRequiredService<Microsoft.Extensions.Logging.ILoggerFactory>()
+            var startupLog = _host.Services.GetRequiredService<ILoggerFactory>()
                 .CreateLogger("Startup");
             startupLog.LogInformation(
                 "Starting DevTemWpf {Version} on {OS}",
@@ -66,7 +65,7 @@ public partial class App : Application
                 Environment.OSVersion.VersionString);
 
             // Settings → theme before the window exists (ADR-0006).
-            var settings = _host.Services.GetRequiredService<DevTemWpf.App.Services.ISettingsService>();
+            var settings = _host.Services.GetRequiredService<ISettingsService>();
             if (await settings.LoadAsync().ConfigureAwait(true))
             {
                 // Persist (creates the file on first run, repairs corrupt files).
@@ -77,14 +76,13 @@ public partial class App : Application
             // may have resumed on a pool thread whose culture never saw the
             // early application above.
             var cultureOk = false;
-            Dispatcher.Invoke(() => cultureOk = DevTemWpf.App.Services.CultureService.ApplyCulture(settings.Current.Culture));
-            DevTemWpf.App.Resources.Strings.OverrideCulture =
-                DevTemWpf.App.Services.CultureService.CultureOrNull(settings.Current.Culture);
+            Dispatcher.Invoke(() => cultureOk = CultureService.ApplyCulture(settings.Current.Culture));
+            CultureService.ApplyOverrideCulture(settings.Current.Culture);
             if (!cultureOk)
             {
                 startupLog.LogWarning("Unknown culture '{Culture}'; using system culture.", settings.Current.Culture);
             }
-            var theme = _host.Services.GetRequiredService<DevTemWpf.App.Services.IThemeService>();
+            var theme = _host.Services.GetRequiredService<IThemeService>();
             await theme.ApplyCurrentAsync().ConfigureAwait(true);
 
             // OS theme switches reset accents to the OS color inside WPF-UI;
@@ -93,8 +91,8 @@ public partial class App : Application
             var host = _host;
             ApplicationThemeManager.Changed += (_, _) =>
             {
-                var current = host.Services.GetRequiredService<DevTemWpf.App.Services.ISettingsService>().Current;
-                host.Services.GetRequiredService<DevTemWpf.App.Services.IThemeApplier>()
+                var current = host.Services.GetRequiredService<ISettingsService>().Current;
+                host.Services.GetRequiredService<IThemeApplier>()
                     .ApplyAccentOverride(current.AccentOverride, ApplicationThemeManager.GetAppTheme());
             };
 

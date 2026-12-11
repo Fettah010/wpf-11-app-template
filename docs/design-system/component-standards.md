@@ -6,8 +6,9 @@ lands in 0.4.0; this is the contract those controls must meet).
 ## Anatomy
 
 - View + ViewModel + page registration (`AppComposition`) + nav item where
-  top-level. Pages implement `INavigableView<T>`; VMs implement
-  `INavigationAware`.
+  top-level. Pages implement `INavigableView<T>`; VMs derive from
+  `NavigationAwareViewModel` (which implements `INavigationAware`), overriding
+  only the navigation hooks that need work.
 - `DataContext = this` on the view; bind through `ViewModel.*`.
 - Code-behind: lifecycle, event routing, chrome only. No business logic.
 

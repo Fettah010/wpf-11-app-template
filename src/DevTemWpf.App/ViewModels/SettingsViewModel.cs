@@ -1,12 +1,12 @@
 using CommunityToolkit.Mvvm.ComponentModel;
 using DevTemWpf.App.Services;
-using Wpf.Ui.Abstractions.Controls;
 
 namespace DevTemWpf.App.ViewModels;
 
 /// <summary>Settings page ViewModel: live-apply + persist shell preferences.</summary>
-public sealed partial class SettingsViewModel : ObservableObject, INavigationAware
-{    private readonly ISettingsService _settings;
+public sealed partial class SettingsViewModel : NavigationAwareViewModel
+{
+    private readonly ISettingsService _settings;
     private readonly IThemeService _theme;
 
     public SettingsViewModel(ISettingsService settings, IThemeService theme)
@@ -75,13 +75,11 @@ public sealed partial class SettingsViewModel : ObservableObject, INavigationAwa
     [ObservableProperty]
     private string? errorMessage;
 
-    public Task OnNavigatedToAsync()
+    public override Task OnNavigatedToAsync()
     {
         Reload();
         return Task.CompletedTask;
     }
-
-    public Task OnNavigatedFromAsync() => Task.CompletedTask;
 
     private void Reload()
     {

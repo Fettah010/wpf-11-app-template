@@ -54,6 +54,7 @@ public partial class MainWindow : Wpf.Ui.Controls.FluentWindow
         // Set before InitializeComponent so FluentWindow picks it up at
         // OnSourceInitialized (its own timing). Never re-set afterwards:
         // re-setting the DP post-init crashes in SetWindowChrome on .NET 10.
+        // Keep the one-shot assignment until that is re-verified on .NET 11.
         // Runtime material changes go through ApplicationThemeManager.Apply
         // (DWM-only path, no WindowChrome touch).
         WindowBackdropType = backdrop.Current(settings.Current.BackdropEnabled);

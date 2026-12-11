@@ -32,23 +32,21 @@ public sealed partial class DataTreeViewModel : ObservableObject
     partial void OnSelectedNodeChanged(DataTreeNode? value) => OnPropertyChanged(nameof(SelectedDetail));
 
     [RelayCommand]
-    private void ExpandAll()
-    {
-        foreach (var node in Walk(Nodes))
-        {
-            node.IsExpanded = true;
-        }
-    }
+    private void ExpandAll() => SetAllExpanded(true);
 
     [RelayCommand]
     private void CollapseAll()
     {
+        SetAllExpanded(false);
+        SelectedNode = null;
+    }
+
+    private void SetAllExpanded(bool expanded)
+    {
         foreach (var node in Walk(Nodes))
         {
-            node.IsExpanded = false;
+            node.IsExpanded = expanded;
         }
-
-        SelectedNode = null;
     }
 
     /// <summary>Re-applies persisted expansion after navigation or restart.</summary>

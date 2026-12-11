@@ -3,6 +3,7 @@ using DevTemWpf.App.ViewModels;
 using DevTemWpf.App.Views;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
+using Microsoft.Extensions.Options;
 using Wpf.Ui.DependencyInjection;
 
 namespace DevTemWpf.App;
@@ -51,7 +52,7 @@ public static class AppComposition
             builder.Configuration.GetSection(HttpOptions.SectionName));
         builder.Services.AddHttpClient<StatusClient>((sp, client) =>
         {
-            var baseUrl = sp.GetRequiredService<Microsoft.Extensions.Options.IOptions<HttpOptions>>().Value.BaseUrl;
+            var baseUrl = sp.GetRequiredService<IOptions<HttpOptions>>().Value.BaseUrl;
             if (Uri.TryCreate(baseUrl, UriKind.Absolute, out var uri))
             {
                 client.BaseAddress = uri;

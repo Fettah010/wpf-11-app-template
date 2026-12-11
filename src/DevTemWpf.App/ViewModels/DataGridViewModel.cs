@@ -31,13 +31,7 @@ public sealed partial class DataGridViewModel : ObservableObject
     public DataGridViewModel()
     {
         Rows = new ObservableCollection<DataGridRow>();
-        View = CollectionViewSource.GetDefaultView(Rows);
-        View.Filter = Matches;
-        View.CollectionChanged += (_, _) =>
-        {
-            OnPropertyChanged(nameof(HasResults));
-            OnPropertyChanged(nameof(ShowEmpty));
-        };
+        View = SetupView();
         CountText = string.Empty;
         StatusText = string.Empty;
         // Eager synchronous first load: navigation hooks (INavigationAware)
@@ -183,16 +177,26 @@ public sealed partial class DataGridViewModel : ObservableObject
     {
         Rows = new ObservableCollection<DataGridRow>(rows);
         OnPropertyChanged(nameof(Rows));
-        View = CollectionViewSource.GetDefaultView(Rows);
+        View = SetupView();
         OnPropertyChanged(nameof(View));
-        View.Filter = Matches;
-        View.CollectionChanged += (_, _) =>
+        SelectedRow = null;
+        ApplyFilter();
+    }
+
+    /// <summary>
+    /// Binds the default collection view over <see cref="Rows"/> with the
+    /// search filter and the result-count notifications the UI depends on.
+    /// </summary>
+    private ICollectionView SetupView()
+    {
+        var view = CollectionViewSource.GetDefaultView(Rows);
+        view.Filter = Matches;
+        view.CollectionChanged += (_, _) =>
         {
             OnPropertyChanged(nameof(HasResults));
             OnPropertyChanged(nameof(ShowEmpty));
         };
-        SelectedRow = null;
-        ApplyFilter();
+        return view;
     }
 
     private void UpdateCounts()

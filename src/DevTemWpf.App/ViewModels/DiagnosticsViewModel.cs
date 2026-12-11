@@ -7,7 +7,6 @@ using DevTemWpf.App.Resources;
 using DevTemWpf.App.Services;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
-using Wpf.Ui.Abstractions.Controls;
 
 namespace DevTemWpf.App.ViewModels;
 
@@ -16,7 +15,7 @@ namespace DevTemWpf.App.ViewModels;
 /// File pickers live in code-behind; everything here takes explicit paths and
 /// is unit-testable (ADR-0011).
 /// </summary>
-public sealed partial class DiagnosticsViewModel : ObservableObject, INavigationAware
+public sealed partial class DiagnosticsViewModel : NavigationAwareViewModel
 {
     private readonly ILogger<DiagnosticsViewModel> _log;
     private readonly ISettingsService _settings;
@@ -105,7 +104,7 @@ public sealed partial class DiagnosticsViewModel : ObservableObject, INavigation
         ? "(not configured)"
         : _httpOptions.BaseUrl;
 
-    public Task OnNavigatedToAsync()
+    public override Task OnNavigatedToAsync()
     {
         SelectedChannel = _settings.Current.UpdateChannel;
         RefreshFeedText();
@@ -114,7 +113,6 @@ public sealed partial class DiagnosticsViewModel : ObservableObject, INavigation
         return Task.CompletedTask;
     }
 
-    public Task OnNavigatedFromAsync() => Task.CompletedTask;
     [RelayCommand]
     public void RefreshLogs()
     {

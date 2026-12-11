@@ -1,7 +1,6 @@
 using CommunityToolkit.Mvvm.ComponentModel;
 using DevTemWpf.App.Resources;
 using DevTemWpf.App.Services;
-using Wpf.Ui.Abstractions.Controls;
 
 namespace DevTemWpf.App.ViewModels;
 
@@ -10,7 +9,7 @@ namespace DevTemWpf.App.ViewModels;
 /// fallback status, and development-build profile info (no animation logic —
 /// that lives in <see cref="IMotionService"/> / the page).
 /// </summary>
-public sealed partial class EffectsViewModel : ObservableObject, INavigationAware
+public sealed partial class EffectsViewModel : NavigationAwareViewModel
 {
     private static readonly bool ShowProfileDetail =
 #if DEBUG
@@ -57,13 +56,11 @@ public sealed partial class EffectsViewModel : ObservableObject, INavigationAwar
     [ObservableProperty]
     private bool warpEnabled;
 
-    public Task OnNavigatedToAsync()
+    public override Task OnNavigatedToAsync()
     {
         Reload();
         return Task.CompletedTask;
     }
-
-    public Task OnNavigatedFromAsync() => Task.CompletedTask;
 
     partial void OnEffectsEnabledChanged(bool value) => Persist(s => s with { EffectsEnabled = value });
 

@@ -49,4 +49,8 @@ public static class CultureService
             return null;
         }
     }
+
+    /// <summary>Points <see cref="Resources.Strings.OverrideCulture"/> at the stored preference.</summary>
+    public static void ApplyOverrideCulture(string? cultureName)
+        => Resources.Strings.OverrideCulture = CultureOrNull(cultureName);
 }

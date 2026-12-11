@@ -9,12 +9,11 @@ using DevTemWpf.App.Services;
 using LiveChartsCore;
 using LiveChartsCore.SkiaSharpView;
 using LiveChartsCore.SkiaSharpView.Painting;
-using Wpf.Ui.Abstractions.Controls;
 
 namespace DevTemWpf.App.ViewModels;
 
 /// <summary>Dashboard: metrics, chart, sortable/filterable table, detail, stepper.</summary>
-public sealed partial class DashboardViewModel : ObservableObject, INavigationAware
+public sealed partial class DashboardViewModel : NavigationAwareViewModel
 {
     private static readonly string[] StepTitles =
     [
@@ -111,9 +110,7 @@ public sealed partial class DashboardViewModel : ObservableObject, INavigationAw
 
     public int StepProgress => (StepIndex + 1) * 100 / StepTitles.Length;
 
-    public Task OnNavigatedToAsync() => Task.CompletedTask;
-
-    public Task OnNavigatedFromAsync()
+    public override Task OnNavigatedFromAsync()
     {
         if (_settings is not null)
         {

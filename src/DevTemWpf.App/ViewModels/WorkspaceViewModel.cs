@@ -24,7 +24,7 @@ namespace DevTemWpf.App.ViewModels;
 /// State persists to <see cref="ShellSettings.Workspace"/>; malformed/stale
 /// state falls back to a single home document and never fails startup.
 /// </summary>
-public sealed partial class WorkspaceViewModel : ObservableObject, INavigationAware
+public sealed partial class WorkspaceViewModel : NavigationAwareViewModel
 {
     /// <summary>An open document tab: stable route identity + live page.</summary>
     public sealed record Document(string RouteKey, string Title, FrameworkElement Page);
@@ -71,13 +71,13 @@ public sealed partial class WorkspaceViewModel : ObservableObject, INavigationAw
 
     public bool CanGoForward => _historyIndex >= 0 && _historyIndex < _history.Count - 1;
 
-    public Task OnNavigatedToAsync()
+    public override Task OnNavigatedToAsync()
     {
         EnsureLoaded();
         return Task.CompletedTask;
     }
 
-    public Task OnNavigatedFromAsync()
+    public override Task OnNavigatedFromAsync()
     {
         foreach (var token in _openTokens.Values)
         {
@@ -226,21 +226,17 @@ public sealed partial class WorkspaceViewModel : ObservableObject, INavigationAw
 
     /// <summary>Keyboard alternative to drag-reorder (T06 ships the drag).</summary>
     [RelayCommand]
-    private async Task MoveSelectedLeftAsync()
-    {
-        if (SelectedDocument is not null)
-        {
-            await MoveAsync(SelectedDocument, -1).ConfigureAwait(false);
-        }
-    }
+    private Task MoveSelectedLeftAsync() => MoveSelectedAsync(-1);
 
     /// <summary>Keyboard alternative to drag-reorder (T06 ships the drag).</summary>
     [RelayCommand]
-    private async Task MoveSelectedRightAsync()
+    private Task MoveSelectedRightAsync() => MoveSelectedAsync(1);
+
+    private async Task MoveSelectedAsync(int delta)
     {
         if (SelectedDocument is not null)
         {
-            await MoveAsync(SelectedDocument, 1).ConfigureAwait(false);
+            await MoveAsync(SelectedDocument, delta).ConfigureAwait(false);
         }
     }
 
@@ -268,31 +264,14 @@ public sealed partial class WorkspaceViewModel : ObservableObject, INavigationAw
     }
 
     [RelayCommand]
-    private void GoBack()
-    {
-        if (!CanGoBack)
-        {
-            return;
-        }
-
-        _navigatingHistory = true;
-        try
-        {
-            SelectByKey(_history[--_historyIndex]);
-        }
-        finally
-        {
-            _navigatingHistory = false;
-        }
-
-        OnPropertyChanged(nameof(CanGoBack));
-        OnPropertyChanged(nameof(CanGoForward));
-    }
+    private void GoBack() => NavigateHistory(-1);
 
     [RelayCommand]
-    private void GoForward()
+    private void GoForward() => NavigateHistory(1);
+
+    private void NavigateHistory(int delta)
     {
-        if (!CanGoForward)
+        if (delta < 0 ? !CanGoBack : !CanGoForward)
         {
             return;
         }
@@ -300,7 +279,8 @@ public sealed partial class WorkspaceViewModel : ObservableObject, INavigationAw
         _navigatingHistory = true;
         try
         {
-            SelectByKey(_history[++_historyIndex]);
+            _historyIndex += delta;
+            SelectByKey(_history[_historyIndex]);
         }
         finally
         {
